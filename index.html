@@ -338,6 +338,8 @@ let currentLetter = "";
 let seconds = 180;
 let timerInterval = null;
 let gameActive = false;
+let challengeStreak =
+  Number(localStorage.getItem("blixurChallengeStreak")) || 0;  
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -518,11 +520,23 @@ function submitChallenge() {
   clearInterval(timerInterval);
 
   discoveries.push(name);
-  xp += 50;
+  challengeStreak++;
 
-  document.getElementById("message").textContent =
-    "🎉 CHALLENGE COMPLETE! +50 XP!";
+localStorage.setItem("blixurChallengeStreak", challengeStreak);
 
+let bonusXP = 0;
+
+if (challengeStreak === 3) bonusXP = 25;
+if (challengeStreak === 5) bonusXP = 50;
+if (challengeStreak === 10) bonusXP = 100;
+if (challengeStreak === 20) bonusXP = 250;
+
+xp += 50 + bonusXP;
+
+ document.getElementById("message").textContent =
+  "🎉 CHALLENGE COMPLETE! +50 XP! 🔥 " +
+  challengeStreak + " WIN STREAK! " +
+  (bonusXP > 0 ? "BONUS +" + bonusXP + " XP!" : "");
   updateDisplay();
 }
 
@@ -530,6 +544,8 @@ function failChallenge() {
   if (!gameActive) return;
 
   gameActive = false;
+  challengeStreak = 0;
+localStorage.setItem("blixurChallengeStreak", 0);
   clearInterval(timerInterval);
 
   if (!ultimate && !shield) {
