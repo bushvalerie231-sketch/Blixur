@@ -62,7 +62,47 @@ h2 {
   padding: 24px;
   margin: 18px 0;
 }
+.daily-calendar {
+  background: #18122e;
+  border: 1px solid #9168ed;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+  text-align: center;
+}
 
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.reward-day {
+  background: #302452;
+  border: 1px solid #7555bd;
+  border-radius: 12px;
+  padding: 16px 8px;
+  font-weight: bold;
+  color: white;
+  transition: 0.2s;
+}
+
+.reward-day:hover {
+  background: #493875;
+  transform: scale(1.04);
+}
+
+.reward-day:last-child {
+  border-color: gold;
+  color: gold;
+}
+.reward-day.claimed {
+  background: #7652c9;
+  border: 2px solid gold;
+  color: white;
+  box-shadow: 0 0 12px #9168ed;
+}
 button {
   border: none;
   padding: 14px 20px;
@@ -174,7 +214,21 @@ footer {
     complete challenges and earn XP!</p>
     <button onclick="startGame()">START GAME 🚀</button>
     <button onclick="claimDailyReward()">🎁 CLAIM DAILY REWARD</button>
+
 <p id="dailyRewardMessage">Come back every day for free XP!</p>
+
+<div class="daily-calendar">
+  <h2>🎁 YOUR DAILY REWARDS</h2>
+  <div class="reward-grid">
+    <div class="reward-day">Day 1 ⭐<br>25 XP</div>
+    <div class="reward-day">Day 2<br>50 XP</div>
+    <div class="reward-day">Day 3<br>75 XP</div>
+    <div class="reward-day">Day 4<br>100 XP</div>
+    <div class="reward-day">Day 5<br>150 XP</div>
+    <div class="reward-day">Day 6<br>200 XP</div>
+    <div class="reward-day">Day 7 🏆<br>300 XP</div>
+  </div>
+</div>
   </div>
 
   <div class="card">
@@ -305,8 +359,38 @@ function claimDailyReward() {
   if (lastClaim === today) {
     document.getElementById("dailyRewardMessage").textContent =
       "You've already claimed today's reward! Come back tomorrow! 💜";
+    renderDailyRewards(streak);
     return;
   }
+
+  streak = lastClaim === yesterday ? streak + 1 : 1;
+
+  if (streak > 7) streak = 1;
+
+  const rewards = [25, 50, 75, 100, 150, 200, 300];
+  const reward = rewards[streak - 1];
+
+  xp += reward;
+
+  localStorage.setItem("blixurLastClaim", today);
+  localStorage.setItem("blixurStreak", streak);
+
+  saveGame();
+  updateDisplay();
+
+  document.getElementById("dailyRewardMessage").textContent =
+    "Day " + streak + " reward claimed! You earned " + reward + " XP! 🎉";
+
+  renderDailyRewards(streak);
+}
+
+function renderDailyRewards(streak) {
+  const days = document.querySelectorAll(".reward-day");
+
+  days.forEach(function(day, index) {
+    day.classList.toggle("claimed", index < streak);
+  });
+}
 
   streak = lastClaim === yesterday ? streak + 1 : 1;
 
