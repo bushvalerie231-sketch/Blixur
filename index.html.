@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLIXUR - Explore & Discover</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #100d25;
+  color: white;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #211746;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: #b69aff;
+  letter-spacing: 3px;
+}
+
+.xp {
+  background: #38276b;
+  padding: 12px;
+  border-radius: 12px;
+  color: #ffe58a;
+  font-weight: bold;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #c4a9ff;
+}
+
+h2 {
+  color: #d2c0ff;
+}
+
+.card {
+  background: #211a3d;
+  border: 1px solid #493875;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 18px 0;
+}
+
+button {
+  border: none;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #9168ed;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #aa89ff;
+}
+
+.secondary {
+  background: #392b61;
+}
+
+.big-letter {
+  font-size: 100px;
+  font-weight: 900;
+  color: #d0b5ff;
+  text-align: center;
+  margin: 10px;
+}
+
+.timer {
+  font-size: 35px;
+  color: #ffe58a;
+  text-align: center;
+  font-weight: bold;
+}
+
+input {
+  background: #332951;
+  color: white;
+  border: 1px solid #7055a4;
+  padding: 13px;
+  border-radius: 10px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+input::placeholder {
+  color: #c2b7d7;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 220px;
+  display: block;
+  margin: 15px auto;
+  border-radius: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+nav button {
+  flex: 1;
+  min-width: 100px;
+}
+
+#message {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.item {
+  background: #332951;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a99bc8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BLIXUR</div>
+  <div class="xp">⭐ <span id="xp">0</span> XP</div>
+</header>
+
+<main>
+
+<section id="home">
+  <div class="card">
+    <h1>WELCOME TO BLIXUR!</h1>
+    <p>📸 Explore. Discover. Capture. Level Up.</p>
+    <p>Find real-world objects, take pictures,
+    complete challenges and earn XP!</p>
+    <button onclick="startGame()">START GAME 🚀</button>
+  </div>
+
+  <div class="card">
+    <h2>👤 PLAYER PROFILE</h2>
+    <p>Explorer Level: <span id="level">1</span></p>
+    <p>Experience: <span id="profileXP">0</span> XP</p>
+    <p>📸 Discoveries: <span id="total">0</span></p>
+  </div>
+
+  <div class="card">
+    <h2>🎉 SEASONAL EVENTS</h2>
+    <p>Special holiday challenges and limited-edition rewards are coming!</p>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="card">
+    <h2>📸 YOUR PHOTO CHALLENGE</h2>
+    <p>Find something that starts with this letter!</p>
+
+    <div class="big-letter" id="letter">B</div>
+
+    <div class="timer" id="timer">03:00</div>
+
+    <p id="status">Find your object before time runs out!</p>
+
+    <input type="text" id="objectName"
+    placeholder="What did you find?">
+
+    <label>📷 Upload your picture:</label>
+    <input type="file" id="photo" accept="image/*">
+
+    <img id="preview" class="preview hidden">
+
+    <button onclick="submitChallenge()">SUBMIT PHOTO</button>
+    <button class="secondary" onclick="goHome()">HOME</button>
+
+    <div id="message"></div>
+  </div>
+</section>
+
+<section id="shop" class="hidden">
+  <div class="card">
+    <h2>🛍️ BLIXUR SHOP</h2>
+    <p>Your XP: <span id="shopXP">0</span></p>
+
+    <div class="item">
+      ⏳ Extra 30 Seconds — 100 XP
+      <button onclick="buyExtraTime()">BUY</button>
+    </div>
+
+    <div class="item">
+      🛡️ XP Shield — 200 XP
+      <button onclick="buyShield()">BUY</button>
+    </div>
+
+    <div class="item">
+      💜 Ultimate XP Shield — 750 XP
+      <button onclick="buyUltimate()">BUY</button>
+    </div>
+
+    <div class="item">
+      🔄 Letter Reroll — 75 XP
+      <button onclick="buyReroll()">BUY</button>
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="hidden">
+  <div class="card">
+    <h2>📚 DISCOVERY COLLECTION</h2>
+    <p>Your discovered objects:</p>
+    <div id="discoveries">No discoveries yet!</div>
+  </div>
+</section>
+
+<section id="profile" class="hidden">
+  <div class="card">
+    <h2>👤 YOUR PROFILE</h2>
+    <p>Level: <span id="profileLevel">1</span></p>
+    <p>XP: <span id="profileXP2">0</span></p>
+    <p>Discoveries: <span id="profileTotal">0</span></p>
+    <p>🛡️ Shield: <span id="shieldStatus">None</span></p>
+  </div>
+</section>
+
+<nav>
+  <button class="secondary" onclick="showPage('home')">🏠 Home</button>
+  <button class="secondary" onclick="showPage('shop')">🛍️ Shop</button>
+  <button class="secondary" onclick="showPage('collection')">📚 Collection</button>
+  <button class="secondary" onclick="showPage('profile')">👤 Profile</button>
+</nav>
+
+</main>
+
+<footer>
+  BLIXUR © 2026 — Explore Your World 🌎
+</footer>
+
+<script>
+let xp = Number(localStorage.getItem("blixurXP")) || 0;
+let discoveries = JSON.parse(localStorage.getItem("blixurDiscoveries") || "[]");
+let shield = localStorage.getItem("blixurShield") === "true";
+let ultimate = localStorage.getItem("blixurUltimate") === "true";
+let extraTime = false;
+let currentLetter = "";
+let seconds = 180;
+let timerInterval = null;
+let gameActive = false;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function saveGame() {
+  localStorage.setItem("blixurXP", xp);
+  localStorage.setItem("blixurDiscoveries", JSON.stringify(discoveries));
+  localStorage.setItem("blixurShield", shield);
+  localStorage.setItem("blixurUltimate", ultimate);
+}
+
+function updateDisplay() {
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("shopXP").textContent = xp;
+  document.getElementById("profileXP").textContent = xp;
+  document.getElementById("profileXP2").textContent = xp;
+
+  let level = Math.floor(xp / 250) + 1;
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("profileLevel").textContent = level;
+
+  document.getElementById("total").textContent = discoveries.length;
+  document.getElementById("profileTotal").textContent = discoveries.length;
+
+  document.getElementById("shieldStatus").textContent =
+    ultimate ? "Ultimate Permanent Shield" :
+    shield ? "Basic Shield" : "None";
+
+  let list = document.getElementById("discoveries");
+
+  list.innerHTML = "";
+
+  if (discoveries.length === 0) {
+    list.textContent = "No discoveries yet!";
+  }
+
+  discoveries.forEach(item => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.textContent = "📸 " + item;
+    list.appendChild(div);
+  });
+
+  saveGame();
+}
+
+function showPage(page) {
+  ["home", "game", "shop", "collection", "profile"]
+  .forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  document.getElementById(page).classList.remove("hidden");
+
+  updateDisplay();
+}
+
+function startGame() {
+  clearInterval(timerInterval);
+
+  currentLetter = letters[Math.floor(Math.random() * letters.length)];
+  seconds = 180;
+  gameActive = true;
+
+  extraTime = false;
+
+  document.getElementById("letter").textContent = currentLetter;
+  document.getElementById("objectName").value = "";
+  document.getElementById("photo").value = "";
+  document.getElementById("preview").classList.add("hidden");
+  document.getElementById("message").textContent = "";
+  document.getElementById("status").textContent =
+    "Find something starting with " + currentLetter + "!";
+
+  showPage("game");
+  updateTimer();
+
+  timerInterval = setInterval(function() {
+    if (!gameActive) return;
+
+    seconds--;
+    updateTimer();
+
+    if (seconds <= 0) {
+      failChallenge();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  let mins = Math.floor(seconds / 60);
+  let secs = seconds % 60;
+
+  document.getElementById("timer").textContent =
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+document.getElementById("photo").addEventListener("change", function() {
+  let file = this.files[0];
+
+  if (file) {
+    let preview = document.getElementById("preview");
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+  }
+});
+
+function submitChallenge() {
+  if (!gameActive) return;
+
+  let name = document.getElementById("objectName").value.trim();
+  let photo = document.getElementById("photo").files[0];
+
+  if (!name || !photo) {
+    document.getElementById("message").textContent =
+      "Please enter an object name and upload a picture!";
+    return;
+  }
+
+  if (name[0].toUpperCase() !== currentLetter) {
+    document.getElementById("message").textContent =
+      "That object doesn't start with " + currentLetter + "!";
+    return;
+  }
+
+  if (discoveries.some(item => item.toLowerCase() === name.toLowerCase())) {
+    document.getElementById("message").textContent =
+      "Already discovered! Find something new!";
+    return;
+  }
+
+  gameActive = false;
+  clearInterval(timerInterval);
+
+  discoveries.push(name);
+  xp += 50;
+
+  document.getElementById("message").textContent =
+    "🎉 CHALLENGE COMPLETE! +50 XP!";
+
+  updateDisplay();
+}
+
+function failChallenge() {
+  if (!gameActive) return;
+
+  gameActive = false;
+  clearInterval(timerInterval);
+
+  if (!ultimate && !shield) {
+    xp = Math.max(0, xp - 25);
+  } else if (shield) {
+    shield = false;
+  }
+
+  document.getElementById("message").textContent =
+    ultimate || shield ? "🛡️ Your shield protected your XP!" :
+    "⏰ TIME'S UP! You lost 25 XP.";
+
+  updateDisplay();
+}
+
+function buyExtraTime() {
+  if (xp < 100 || extraTime) {
+    alert("Not enough XP or extra time already used!");
+    return;
+  }
+
+  xp -= 100;
+  extraTime = true;
+
+  if (gameActive) {
+    seconds += 30;
+    updateTimer();
+  }
+
+  updateDisplay();
+  alert("30 extra seconds purchased!");
+}
+
+function buyShield() {
+  if (xp < 200 || shield || ultimate) {
+    alert("Not enough XP or you already own a shield!");
+    return;
+  }
+
+  xp -= 200;
+  shield = true;
+  updateDisplay();
+  alert("XP Shield purchased!");
+}
+
+function buyUltimate() {
+  if (xp < 750 || ultimate) {
+    alert("Not enough XP or you already own the Ultimate Shield!");
+    return;
+  }
+
+  xp -= 750;
+  ultimate = true;
+  shield = false;
+  updateDisplay();
+  alert("Ultimate Shield unlocked forever!");
+}
+
+function buyReroll() {
+  if (xp < 75 || !gameActive) {
+    alert("You need 75 XP and an active challenge!");
+    return;
+  }
+
+  xp -= 75;
+  startGame();
+  updateDisplay();
+}
+
+function goHome() {
+  gameActive = false;
+  clearInterval(timerInterval);
+  showPage("home");
+}
+
+updateDisplay();
+showPage("home");
+</script>
+
+</body>
+</html>
