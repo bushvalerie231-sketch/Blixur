@@ -392,24 +392,7 @@ function renderDailyRewards(streak) {
   });
 }
 
-  streak = lastClaim === yesterday ? streak + 1 : 1;
 
-  if (streak > 7) streak = 1;
-
-  const rewards = [25, 50, 75, 100, 150, 200, 300];
-  const reward = rewards[streak - 1];
-
-  xp += reward;
-
-  localStorage.setItem("blixurLastClaim", today);
-  localStorage.setItem("blixurStreak", streak);
-
-  saveGame();
-  updateDisplay();
-
-  document.getElementById("dailyRewardMessage").textContent =
-    "Day " + streak + " reward claimed! You earned " + reward + " XP! 🎉";
-}
 function updateDisplay() {
   document.getElementById("xp").textContent = xp;
   document.getElementById("shopXP").textContent = xp;
