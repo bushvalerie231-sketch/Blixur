@@ -504,12 +504,11 @@ function submitChallenge() {
       "Please enter an object name and upload a picture!";
     return;
   }
-
-  if (name[0].toUpperCase() !== currentLetter) {
-    document.getElementById("message").textContent =
-      "That object doesn't start with " + currentLetter + "!";
-    return;
-  }
+if (name.toLowerCase().charAt(0) !== currentLetter.toLowerCase()) {
+  document.getElementById("message").textContent =
+    "❌ WRONG LETTER! Your object must start with " + currentLetter + "!";
+  return;
+}
 
   if (discoveries.some(item => item.toLowerCase() === name.toLowerCase())) {
     document.getElementById("message").textContent =
