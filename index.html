@@ -173,6 +173,8 @@ footer {
     <p>Find real-world objects, take pictures,
     complete challenges and earn XP!</p>
     <button onclick="startGame()">START GAME 🚀</button>
+    <button onclick="claimDailyReward()">🎁 CLAIM DAILY REWARD</button>
+<p id="dailyRewardMessage">Come back every day for free XP!</p>
   </div>
 
   <div class="card">
@@ -291,7 +293,39 @@ function saveGame() {
   localStorage.setItem("blixurShield", shield);
   localStorage.setItem("blixurUltimate", ultimate);
 }
+function claimDailyReward() {
+  const today = new Date().toLocaleDateString();
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = yesterdayDate.toLocaleDateString();
 
+  const lastClaim = localStorage.getItem("blixurLastClaim");
+  let streak = Number(localStorage.getItem("blixurStreak")) || 0;
+
+  if (lastClaim === today) {
+    document.getElementById("dailyRewardMessage").textContent =
+      "You've already claimed today's reward! Come back tomorrow! 💜";
+    return;
+  }
+
+  streak = lastClaim === yesterday ? streak + 1 : 1;
+
+  if (streak > 7) streak = 1;
+
+  const rewards = [25, 50, 75, 100, 150, 200, 300];
+  const reward = rewards[streak - 1];
+
+  xp += reward;
+
+  localStorage.setItem("blixurLastClaim", today);
+  localStorage.setItem("blixurStreak", streak);
+
+  saveGame();
+  updateDisplay();
+
+  document.getElementById("dailyRewardMessage").textContent =
+    "Day " + streak + " reward claimed! You earned " + reward + " XP! 🎉";
+}
 function updateDisplay() {
   document.getElementById("xp").textContent = xp;
   document.getElementById("shopXP").textContent = xp;
