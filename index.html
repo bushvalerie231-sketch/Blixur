@@ -436,6 +436,7 @@ function showPage(page) {
   document.getElementById(page).classList.remove("hidden");
 
   updateDisplay();
+renderDailyRewards(Number(localStorage.getItem("blixurStreak")) || 0);
 }
 
 function startGame() {
